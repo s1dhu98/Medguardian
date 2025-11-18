@@ -14,16 +14,28 @@ async function apiCall(endpoint, options = {}) {
     };
 
     try {
+        console.log(`🔄 API Call: ${options.method || 'GET'} ${API_URL}${endpoint}`);
         const response = await fetch(`${API_URL}${endpoint}`, config);
-        const data = await response.json();
         
-        if (!response.ok) {
-            throw new Error(data.message || 'Request failed');
+        // Try to parse JSON response
+        let data;
+        try {
+            data = await response.json();
+        } catch (e) {
+            console.error('❌ Failed to parse JSON response:', e);
+            throw new Error('Invalid server response');
         }
         
+        if (!response.ok) {
+            console.error(`❌ API Error (${response.status}):`, data);
+            throw new Error(data.message || `Request failed with status ${response.status}`);
+        }
+        
+        console.log('✅ API Success:', endpoint);
         return data;
     } catch (error) {
-        showNotification(error.message, 'error');
+        console.error('❌ API Call Failed:', error);
+        showNotification(error.message || 'Network error occurred', 'error');
         throw error;
     }
 }

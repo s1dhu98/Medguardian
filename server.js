@@ -13,20 +13,35 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
 // MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/medguardian', {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-})
-.then(() => console.log('✅ MongoDB Connected Successfully'))
-.catch(err => console.error('❌ MongoDB Connection Error:', err));
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/medguardian';
+console.log('🔄 Connecting to MongoDB...');
 
-// Routes
+mongoose.connect(MONGODB_URI)
+.then(() => {
+    console.log('✅ MongoDB Connected Successfully');
+    console.log('📍 Database:', mongoose.connection.name);
+})
+.catch(err => {
+    console.error('❌ MongoDB Connection Error:', err.message);
+    console.error('💡 Check your MONGODB_URI in environment variables');
+});
+
+// API Routes (must come before static file serving)
 app.use('/api/users', require('./routes/users'));
 app.use('/api/medications', require('./routes/medications'));
 app.use('/api/intake', require('./routes/intake'));
 app.use('/api/emergency', require('./routes/emergency'));
 
-// Serve frontend
+// Health check endpoint
+app.get('/api/health', (req, res) => {
+    res.json({ 
+        success: true, 
+        message: 'MedGuardian API is running',
+        timestamp: new Date().toISOString()
+    });
+});
+
+// Serve frontend for all non-API routes
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
@@ -42,6 +57,14 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3000;
+
+// Handle unhandled promise rejections
+process.on('unhandledRejection', (err) => {
+    console.error('❌ Unhandled Promise Rejection:', err);
+});
+
 app.listen(PORT, () => {
     console.log(`🚀 MedGuardian Server running on port ${PORT}`);
+    console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`);
+    console.log(`🌐 Access at: http://localhost:${PORT}`);
 });
