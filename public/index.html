@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MedGuardian - Smart Medication Management System">
+    <title>MedGuardian - Medication Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <span class="logo">💊</span>
+                <h1>MedGuardian</h1>
+                <p>Smart Medication Management</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form">
+                <h2>Login</h2>
+                <form id="login">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Register</a></p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="auth-form" style="display: none;">
+                <h2>Register</h2>
+                <form id="register">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-age">Age</label>
+                        <input type="number" id="register-age" min="1" max="150" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Register</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app-screen" style="display: none;">
+        <!-- Navigation -->
+        <nav class="navbar" role="navigation">
+            <div class="container">
+                <div class="nav-brand">
+                    <span class="logo">💊</span>
+                    <h1>MedGuardian</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="medications">Medications</a></li>
+                    <li><a href="#" class="nav-link" data-page="profile">Profile</a></li>
+                    <li><a href="#" class="nav-link" data-page="emergency">Emergency</a></li>
+                    <li><a href="#" id="logout-btn" class="nav-link">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section id="dashboard-page" class="page active">
+                <div class="container">
+                    <h2>Dashboard</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-info">
+                                <h3>Today's Medications</h3>
+                                <p class="stat-value" id="today-meds">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <h3>Taken</h3>
+                                <p class="stat-value" id="taken-meds">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏰</div>
+                            <div class="stat-info">
+                                <h3>Pending</h3>
+                                <p class="stat-value" id="pending-meds">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">❌</div>
+                            <div class="stat-info">
+                                <h3>Missed</h3>
+                                <p class="stat-value" id="missed-meds">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Today's Schedule</h3>
+                        <div id="today-schedule" class="schedule-list"></div>
+                    </div>
+
+                    <div class="card">
+                        <h3>7-Day Compliance</h3>
+                        <div id="compliance-chart" class="chart-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Medications Page -->
+            <section id="medications-page" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h2>Medications</h2>
+                        <button class="btn btn-primary" id="add-med-btn">+ Add Medication</button>
+                    </div>
+                    <div id="medications-list" class="medications-grid"></div>
+                </div>
+            </section>
+
+            <!-- Profile Page -->
+            <section id="profile-page" class="page">
+                <div class="container">
+                    <h2>Profile</h2>
+                    <div class="card">
+                        <h3>Personal Information</h3>
+                        <form id="profile-form" class="form">
+                            <div class="form-group">
+                                <label for="user-name">Full Name</label>
+                                <input type="text" id="user-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-age">Age</label>
+                                <input type="number" id="user-age" min="1" max="150" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-conditions">Health Conditions</label>
+                                <textarea id="user-conditions" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-allergies">Allergies</label>
+                                <textarea id="user-allergies" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-emergency">Emergency Contact</label>
+                                <input type="tel" id="user-emergency">
+                            </div>
+                            <div class="form-group">
+                                <label for="family-contacts">Family Contacts (comma-separated emails)</label>
+                                <input type="text" id="family-contacts">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Page -->
+            <section id="emergency-page" class="page">
+                <div class="container">
+                    <h2>Emergency Summary</h2>
+                    <div class="emergency-banner">
+                        <span class="emergency-icon">🚨</span>
+                        <p>Quick access medical information for emergency responders</p>
+                    </div>
+                    <div id="emergency-summary"></div>
+                    <button class="btn btn-secondary" id="print-emergency">🖨️ Print Summary</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Medication Modal -->
+    <div id="med-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Medication</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="med-form" class="form">
+                <input type="hidden" id="med-id">
+                <div class="form-group">
+                    <label for="med-name">Medication Name</label>
+                    <input type="text" id="med-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="med-dosage">Dosage</label>
+                    <input type="text" id="med-dosage" placeholder="e.g., 500mg" required>
+                </div>
+                <div class="form-group">
+                    <label for="med-frequency">Frequency</label>
+                    <select id="med-frequency" required>
+                        <option value="">Select frequency</option>
+                        <option value="once">Once daily</option>
+                        <option value="twice">Twice daily</option>
+                        <option value="thrice">Three times daily</option>
+                        <option value="custom">Custom times</option>
+                    </select>
+                </div>
+                <div class="form-group" id="custom-times-group" style="display: none;">
+                    <label for="med-times">Custom Times (comma-separated, 24h format)</label>
+                    <input type="text" id="med-times" placeholder="e.g., 08:00, 14:00, 20:00">
+                </div>
+                <div class="form-group">
+                    <label for="med-start">Start Date</label>
+                    <input type="date" id="med-start" required>
+                </div>
+                <div class="form-group">
+                    <label for="med-end">End Date</label>
+                    <input type="date" id="med-end">
+                </div>
+                <div class="form-group">
+                    <label for="med-instructions">Instructions</label>
+                    <textarea id="med-instructions" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Medication</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+</body>
+</html>
